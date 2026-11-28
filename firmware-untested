@@ -1,0 +1,89 @@
+#include <Keyboard.h>
+#include <Adafruit_NeoPixel.h>
+
+// --- Pin Definitions for all 12 Keys ---
+const int PIN_ESC   = 2;   // U25 (Esc)
+const int PIN_TAB   = 3;   // U26 (Tab)
+const int PIN_W     = 4;   // U10 (W)
+const int PIN_A     = 5;   // U17 (A)
+const int PIN_S     = 6;   // U19 (S)
+const int PIN_D     = 7;   // U24 (D)
+const int PIN_SPC1  = 8;   // U20 (Space left)
+const int PIN_SPC2  = 9;   // U21 (Space right)
+const int PIN_LEFT  = 10;  // Arrow Left
+const int PIN_DOWN  = 11;  // Arrow Down
+const int PIN_UP    = 12;  // Arrow Up
+const int PIN_RIGHT = 13;  // Arrow Right
+
+const int KNOB_A    = A0;  
+const int KNOB_B    = A1;  
+const int KNOB_BTN  = A2;  
+
+#define LED_PIN     6      // Connected to LED_DATA
+#define NUM_LEDS    12     // 12 key LEDs
+
+Adafruit_NeoPixel strip(NUM_LEDS, LED_PIN, NEO_GRB + NEO_KHZ800);
+
+void setup() {
+  Keyboard.begin();
+  
+  pinMode(PIN_ESC, INPUT_PULLUP);
+  pinMode(PIN_TAB, INPUT_PULLUP);
+  pinMode(PIN_W, INPUT_PULLUP);
+  pinMode(PIN_A, INPUT_PULLUP);
+  pinMode(PIN_S, INPUT_PULLUP);
+  pinMode(PIN_D, INPUT_PULLUP);
+  pinMode(PIN_SPC1, INPUT_PULLUP);
+  pinMode(PIN_SPC2, INPUT_PULLUP);
+  pinMode(PIN_LEFT, INPUT_PULLUP);
+  pinMode(PIN_DOWN, INPUT_PULLUP);
+  pinMode(PIN_UP, INPUT_PULLUP);
+  pinMode(PIN_RIGHT, INPUT_PULLUP);
+
+  pinMode(KNOB_BTN, INPUT_PULLUP);
+
+  // Initialize LEDs
+  strip.begin();
+  strip.show();
+  strip.setBrightness(40);
+}
+
+void loop() {
+  handleKey(PIN_ESC, KEY_ESC);
+  handleKey(PIN_TAB, KEY_TAB);
+
+  handleKey(PIN_W, 'w');
+  handleKey(PIN_A, 'a');
+  handleKey(PIN_S, 's');
+  handleKey(PIN_D, 'd');
+
+  handleKey(PIN_SPC1, ' ');
+  handleKey(PIN_SPC2, ' ');
+
+
+  handleKey(PIN_LEFT, KEY_LEFT_ARROW);
+  handleKey(PIN_DOWN, KEY_DOWN_ARROW);
+  handleKey(PIN_UP, KEY_UP_ARROW);
+  handleKey(PIN_RIGHT, KEY_RIGHT_ARROW);
+
+
+  setRainbowGlow();
+}
+
+
+void handleKey(int pin, uint8_t keycode) {
+  if (digitalRead(pin) == LOW) {
+    Keyboard.press(keycode);
+    delay(20); // Small debounce delay
+  } else {
+    Keyboard.release(keycode);
+  }
+}
+
+void setRainbowGlow() {
+  for(int i = 0; i < NUM_LEDS; i++) {
+    // Soft blue-purple background illumination for all keys
+    strip.setPixelColor(i, strip.Color(15, 20, 50));
+  }
+  strip.show();
+}
