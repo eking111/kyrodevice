@@ -6,7 +6,7 @@ what this is, is a specific to game, high running keyboard, and you use it for p
 
 screenshots:
 
-starting out with this 3d model, on how this is going to be assembled
+starting out with this 3d model, showing what this is going to look like assembled
 <img width="635" height="408" alt="Screenshot 2026-11-27 at 7 08 10 PM" src="https://github.com/user-attachments/assets/4e298043-7c6f-4bf5-8b13-f3f6f9534178" />
 
 the pcbs :)
